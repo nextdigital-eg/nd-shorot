@@ -28,8 +28,8 @@ h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
 #doc .sub2{color:var(--muted);font-size:12.5px;margin:0 0 18px}
 #doc h3{font-size:16px;margin:20px 0 6px;color:var(--accent)}
 #doc h3:first-of-type{margin-top:8px}
-#doc p{margin:0 0 10px;font-size:14.5px;line-height:1.8}
-#doc ul{margin:0 0 10px;padding-inline-start:20px;font-size:14.5px}
+#doc p{margin:0 0 11px;font-size:15.5px;line-height:1.85}
+#doc ul{margin:0 0 10px;padding-inline-start:20px;font-size:15.5px;line-height:1.85}
 #doc li{margin-bottom:5px}
 #doc .foot2{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
@@ -53,7 +53,7 @@ h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
   </div>
   <div class="two">
     <label class="fld"><span>مدة الاسترجاع (أيام)</span><input id="s-days" type="number" inputmode="numeric" value="14"></label>
-    <label class="fld"><span>مدة التوصيل</span><input id="s-ship" value="2 لـ 5 أيام عمل"></label>
+    <label class="fld"><span>مدة التوصيل</span><input id="s-ship" value="من 2 لـ 5 أيام عمل"></label>
   </div>
   <label class="fld"><span>شحن الرجوع</span>
     <select id="s-ret">
@@ -90,7 +90,7 @@ h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
   <div id="d-contact"></div>
   <p class="foot2" id="d-foot"></p>
 </div>
-<p class="foot">النص ده قالب مبني على اللي انت كتبته — راجعه على شروطك الفعلية قبل ما تنشره. مفيش أي بيانات بتطلع من جهازك.</p>
+<p class="foot">النص بيتولّد على جهازك ومش بيتبعت لأي حد. راجعه قبل ما تنشره.</p>
 </div>
 <script>
 function val(id){return (document.getElementById(id).value||'').trim();}
@@ -115,8 +115,8 @@ function render(){
   retHtml+='<p>الفلوس بترجع خلال 3 أيام عمل من استلام المرتجع، وبنبعتلك رسالة تأكيد أول ما التحويل يتم.</p>';
   document.getElementById('d-ret').innerHTML=retHtml;
 
-  document.getElementById('d-ship').innerHTML='<p>التوصيل بيغطي: '+gov+'. مدة التوصيل عادة من '+ship+' من وقت تأكيد الأوردر، وبنبعتلك رقم الشحنة أول ما تطلع.</p>'+
-    '<p>ولو الأوردر اتأخر عن المدة دي، كلمنا وبنرد عليك بميعاد محدد. ولو الميعاد مش مناسب، من حقك تلغي الأوردر قبل التسليم.</p>';
+  document.getElementById('d-ship').innerHTML='<p>التوصيل بيغطي: '+gov+'. مدة التوصيل عادة '+ship+' من وقت تأكيد الأوردر، وبنبعتلك رقم الشحنة أول ما تطلع.</p>'+
+    '<p>ولو الأوردر اتأخر عن المدة دي، كلمنا وهنقولك ميعاد محدد للوصول. ولو الميعاد مش مناسب، من حقك تلغي الأوردر قبل التسليم.</p>';
 
   document.getElementById('d-pay').innerHTML='<p>طرق الدفع المتاحة عندنا: '+pay+'.</p>'+
     '<p>السعر المكتوب في صفحة المنتج هو سعر المنتج نفسه. مصاريف الشحن بتتحدد على حسب المكان، وبنقولك الرقم قبل ما تأكد الأوردر.</p>';
@@ -124,9 +124,9 @@ function render(){
   document.getElementById('d-priv').innerHTML='<p>البيانات اللي بناخدها هي اللي محتاجينها عشان نوصل الأوردر: الاسم، والتليفون، والعنوان. مش بناخد أي بيانات زيادة، ومش بنستخدمها في أي حاجة تانية.</p>'+
     '<ul><li>مش بنبعت بياناتك لأي حد بره فريق التوصيل.</li><li>مش بنبعتلك رسايل دعاية من غير ما تطلبها.</li><li>تقدر تطلب مسح بياناتك في أي وقت، وبنمسحها.</li></ul>';
 
-  document.getElementById('d-contact').innerHTML='<p>أي سؤال أو مشكلة، كلمنا على واتساب'+(phone?' <b dir="ltr">'+phone+'</b>':'')+'. بنرد في مواعيد العمل، وأي شكوى بنتعامل معاها في نفس اليوم.</p>';
+  document.getElementById('d-contact').innerHTML='<p>أي سؤال أو مشكلة، كلمنا على واتساب'+(phone?' <b dir="ltr">'+phone+'</b>':'')+'. الرد بيكون في مواعيد العمل، وأي شكوى بنتعامل معاها في نفس اليوم.</p>';
 
-  document.getElementById('d-foot').textContent=name+(phone?' · واتساب '+phone:'')+' · الصفحة دي بنحدثها لو الشروط اتغيرت.';
+  document.getElementById('d-foot').textContent='آخر تحديث للصفحة دي من '+name+(phone?'. واتساب '+phone:'')+'. لو الشروط اتغيرت، بنحدّثها هنا.';
 }
 ['s-name','s-phone','s-days','s-ship','s-pay','s-gov'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
 ['s-ret','s-ex'].forEach(function(id){document.getElementById(id).addEventListener('change',render);});

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شروطك — صفحة سياسات متجرك جاهزة</title>
+<meta name="description" content="املا شروط متجرك مرة واحدة، واطلع صفحة سياسات كاملة: استرجاع واستبدال وشحن ودفع وخصوصية.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent);margin-top:9px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+.actions .btn{width:auto;flex:1;min-width:150px}
+#doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:18px 0}
+#doc h2{margin:0 0 4px;font-size:22px}
+#doc .sub2{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+#doc h3{font-size:16px;margin:20px 0 6px;color:var(--accent)}
+#doc h3:first-of-type{margin-top:8px}
+#doc p{margin:0 0 10px;font-size:14.5px;line-height:1.8}
+#doc ul{margin:0 0 10px;padding-inline-start:20px;font-size:14.5px}
+#doc li{margin-bottom:5px}
+#doc .foot2{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+@media print{
+  body{background:#fff}
+  .top,.panel,.actions,.foot,h1,.sub{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #doc{border:0;border-radius:0;margin:0;padding:0 8mm}
+}
+</style></head><body>
+<div class="top"><div class="wrap"><b>شروطك</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>صفحة سياسات متجرك، مكتوبة صح</h1>
+<p class="sub">املا شروطك مرة واحدة — استرجاع، استبدال، شحن، دفع، خصوصية — واطلع صفحة كاملة تنسخها في صفحتك أو تبعتها للعميل.</p>
+<div class="panel">
+  <div class="two">
+    <label class="fld"><span>اسم المتجر</span><input id="s-name" value="نور ستور"></label>
+    <label class="fld"><span>رقم الواتساب</span><input id="s-phone" value="01041665487"></label>
+  </div>
+  <div class="two">
+    <label class="fld"><span>مدة الاسترجاع (أيام)</span><input id="s-days" type="number" inputmode="numeric" value="14"></label>
+    <label class="fld"><span>مدة التوصيل</span><input id="s-ship" value="2 لـ 5 أيام عمل"></label>
+  </div>
+  <div class="two">
+    <label class="fld"><span>شحن الرجوع</span>
+      <select id="s-ret">
+        <option value="us">إحنا بندفعه لو المشكلة مننا</option>
+        <option value="cust">العميل بيدفعه</option>
+        <option value="case">حسب سبب الإرجاع</option>
+      </select>
+    </label>
+    <label class="fld"><span>الاستبدال (مقاس/لون)</span>
+      <select id="s-ex">
+        <option value="yes">متاح خلال نفس المدة</option>
+        <option value="no">مش متاح</option>
+      </select>
+    </label>
+  </div>
+  <div class="two">
+    <label class="fld"><span>طرق الدفع</span><input id="s-pay" value="دفع عند الاستلام أو فودافون كاش"></label>
+    <label class="fld"><span>المحافظات</span><input id="s-gov" value="كل محافظات مصر"></label>
+  </div>
+</div>
+<div class="actions no-print">
+  <button class="btn" id="copy">انسخ الصفحة كلها</button>
+  <button class="btn alt" id="print">طباعة / حفظ PDF</button>
+</div>
+<div id="doc">
+  <h2 id="d-title">سياسات المتجر</h2>
+  <p class="sub2" id="d-sub"></p>
+  <h3>الاستبدال والاسترجاع</h3>
+  <div id="d-ret"></div>
+  <h3>الشحن والتوصيل</h3>
+  <div id="d-ship"></div>
+  <h3>الدفع</h3>
+  <div id="d-pay"></div>
+  <h3>الخصوصية وبياناتك</h3>
+  <div id="d-priv"></div>
+  <h3>إزاي تكلمنا</h3>
+  <div id="d-contact"></div>
+  <p class="foot2" id="d-foot"></p>
+</div>
+<p class="foot">النص ده قالب مبني على اللي انت كتبته — راجعه على شروطك الفعلية قبل ما تنشره. مفيش أي بيانات بتطلع من جهازك.</p>
+</div>
+<script>
+function val(id){return (document.getElementById(id).value||'').trim();}
+function render(){
+  var name=val('s-name')||'المتجر';
+  var phone=val('s-phone');
+  var days=val('s-days')||'14';
+  var ship=val('s-ship')||'2 لـ 5 أيام عمل';
+  var pay=val('s-pay')||'دفع عند الاستلام';
+  var gov=val('s-gov')||'كل محافظات مصر';
+  var ret=document.getElementById('s-ret').value;
+  var ex=document.getElementById('s-ex').value;
+  document.getElementById('d-title').textContent='سياسات '+name;
+  document.getElementById('d-sub').textContent='آخر تحديث: '+new Date().toLocaleDateString('ar-EG');
+  var retHtml='<p>عندنا في '+name+' بنقبل استرجاع خلال <b>'+days+' يوم</b> من يوم الاستلام، بشرط إن المنتج بحالته اللي وصلك بيها ومغلفاته موجودة.</p>';
+  if(ret==='us') retHtml+='<p>لو المشكلة من عندنا (منتج غلط، مكسور، أو مش زي الوصف)، شحن الرجوع علينا إحنا ومش هتدفع حاجة.</p>';
+  if(ret==='cust') retHtml+='<p>لو الإرجاع بسبب تغيير رأي، شحن الرجوع على العميل ومش بيزيد عن نفس سعر الشحن اللي دفعته في الأوردر.</p>';
+  if(ret==='case') retHtml+='<p>شحن الرجوع بيتحدد على حسب السبب: لو المشكلة من عندنا علينا، ولو تغيير رأي على العميل.</p>';
+  if(ex==='yes') retHtml+='<p>الاستبدال في المقاس أو اللون متاح خلال نفس المدة ('+days+' يوم)، وبنجهزه أول ما نستلم القديم.</p>';
+  if(ex==='no') retHtml+='<p>الاستبدال في المقاس أو اللون مش متاح حاليًا، والبديل هو الاسترجاع خلال المدة المذكورة.</p>';
+  retHtml+='<p>الفلوس بترجع خلال 3 أيام عمل من استلام المرتجع، وبتبعتلك رسالة تأكيد أول ما تتم.</p>';
+  document.getElementById('d-ret').innerHTML=retHtml;
+
+  document.getElementById('d-ship').innerHTML='<p>بنوصل لـ'+gov+'. مدة التوصيل عادة من '+ship+' من وقت تأكيد الأوردر، وبنبعتلك رقم الشحنة أول ما تطلع.</p>'+
+    '<p>لو الأوردر اتأخر عن المدة دي، كلمنا وبنرجعلك بميعاد محدد. ولو الميعاد مش مناسب، من حقك تلغي الأوردر قبل التسليم.</p>';
+
+  document.getElementById('d-pay').innerHTML='<p>طرق الدفع المتاحة: '+pay+'.</p>'+
+    '<p>السعر اللي بتشوفه في صفحة المنتج هو سعر المنتج نفسه، ومصاريف الشحن بتتحدد على حسب المكان وبنقولك الرقم قبل ما تأكد الأوردر.</p>';
+
+  document.getElementById('d-priv').innerHTML='<p>البيانات اللي بناخدها هي اللي محتاجينها عشان نوصل الأوردر: الاسم، التليفون، والعنوان. مش بناخد أي بيانات زيادة ومش بنستخدمها في أي حاجة تانية.</p>'+
+    '<ul><li>مش بنبعت بياناتك لأي حد بره فريق التوصيل.</li><li>مش بنبعتلك رسايل دعاية من غير ما تطلب.</li><li>تقدر تطلب مسح بياناتك في أي وقت وبنمسحها.</li></ul>';
+
+  document.getElementById('d-contact').innerHTML='<p>أي سؤال أو مشكلة، كلمنا على واتساب'+(phone?' <b dir="ltr">'+phone+'</b>':'')+'. بنرد في مواعيد العمل، وأي شكوى بنتعامل معاها في نفس اليوم.</p>';
+
+  document.getElementById('d-foot').textContent=name+(phone?' · واتساب '+phone:'')+' · الصفحة دي بيتم تحديثها لو الشروط اتغيرت.';
+}
+['s-name','s-phone','s-days','s-ship','s-pay','s-gov'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+['s-ret','s-ex'].forEach(function(id){document.getElementById(id).addEventListener('change',render);});
+document.getElementById('print').onclick=function(){window.print();};
+document.getElementById('copy').onclick=function(){
+  var t=document.getElementById('doc').innerText;
+  var b=this;var done=function(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent='انسخ الصفحة كلها'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else fb(t,done);
+};
+function fb(text,done){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();}
+render();
+</script>
+<script src="license-lite.js"></script>
+<script>Lic.init({product:'shorot',trialDays:7});</script>
+</body></html>

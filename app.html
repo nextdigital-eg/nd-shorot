@@ -106,7 +106,8 @@ function render(){
   var ret=document.getElementById('s-ret').value;
   var ex=document.getElementById('s-ex').value;
   document.getElementById('d-title').textContent='سياسات '+name;
-  document.getElementById('d-sub').textContent='آخر تحديث: '+new Date().toLocaleDateString('ar-EG');
+  var dd=new Date();var p2=function(n){return (n<10?'0':'')+n};
+  document.getElementById('d-sub').textContent='آخر تحديث: '+dd.getFullYear()+'/'+p2(dd.getMonth()+1)+'/'+p2(dd.getDate());
   var retHtml='<p>عندنا في '+name+' بنقبل استرجاع خلال <b>'+days+' يوم</b> من يوم الاستلام، بشرط إن المنتج بحالته اللي وصلك بيها ومغلفاته موجودة.</p>';
   if(ret==='us') retHtml+='<p>لو المشكلة من عندنا (منتج غلط، مكسور، أو مش زي الوصف)، شحن الرجوع علينا إحنا ومش هتدفع حاجة.</p>';
   if(ret==='cust') retHtml+='<p>لو الإرجاع بسبب تغيير رأي، شحن الرجوع على العميل ومش بيزيد عن نفس سعر الشحن اللي دفعته في الأوردر.</p>';

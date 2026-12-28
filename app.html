@@ -55,21 +55,19 @@ h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
     <label class="fld"><span>مدة الاسترجاع (أيام)</span><input id="s-days" type="number" inputmode="numeric" value="14"></label>
     <label class="fld"><span>مدة التوصيل</span><input id="s-ship" value="2 لـ 5 أيام عمل"></label>
   </div>
-  <div class="two">
-    <label class="fld"><span>شحن الرجوع</span>
-      <select id="s-ret">
-        <option value="us">إحنا بندفعه لو المشكلة مننا</option>
-        <option value="cust">العميل بيدفعه</option>
-        <option value="case">حسب سبب الإرجاع</option>
-      </select>
-    </label>
-    <label class="fld"><span>الاستبدال (مقاس/لون)</span>
-      <select id="s-ex">
-        <option value="yes">متاح خلال نفس المدة</option>
-        <option value="no">مش متاح</option>
-      </select>
-    </label>
-  </div>
+  <label class="fld"><span>شحن الرجوع</span>
+    <select id="s-ret">
+      <option value="us">إحنا بندفعه لو المشكلة مننا</option>
+      <option value="cust">العميل بيدفعه</option>
+      <option value="case">حسب سبب الإرجاع</option>
+    </select>
+  </label>
+  <label class="fld"><span>الاستبدال (مقاس/لون)</span>
+    <select id="s-ex">
+      <option value="yes">متاح خلال نفس المدة</option>
+      <option value="no">مش متاح</option>
+    </select>
+  </label>
   <label class="fld"><span>طرق الدفع</span><input id="s-pay" value="دفع عند الاستلام أو فودافون كاش"></label>
   <label class="fld"><span>المحافظات</span><input id="s-gov" value="كل محافظات مصر"></label>
 </div>
@@ -108,27 +106,27 @@ function render(){
   document.getElementById('d-title').textContent='سياسات '+name;
   var dd=new Date();var p2=function(n){return (n<10?'0':'')+n};
   document.getElementById('d-sub').textContent='آخر تحديث: '+dd.getFullYear()+'/'+p2(dd.getMonth()+1)+'/'+p2(dd.getDate());
-  var retHtml='<p>عندنا في '+name+' بنقبل استرجاع خلال <b>'+days+' يوم</b> من يوم الاستلام، بشرط إن المنتج بحالته اللي وصلك بيها ومغلفاته موجودة.</p>';
-  if(ret==='us') retHtml+='<p>لو المشكلة من عندنا (منتج غلط، مكسور، أو مش زي الوصف)، شحن الرجوع علينا إحنا ومش هتدفع حاجة.</p>';
-  if(ret==='cust') retHtml+='<p>لو الإرجاع بسبب تغيير رأي، شحن الرجوع على العميل ومش بيزيد عن نفس سعر الشحن اللي دفعته في الأوردر.</p>';
-  if(ret==='case') retHtml+='<p>شحن الرجوع بيتحدد على حسب السبب: لو المشكلة من عندنا علينا، ولو تغيير رأي على العميل.</p>';
-  if(ex==='yes') retHtml+='<p>الاستبدال في المقاس أو اللون متاح خلال نفس المدة ('+days+' يوم)، وبنجهزه أول ما نستلم القديم.</p>';
+  var retHtml='<p>عندنا في '+name+' بنقبل الاسترجاع خلال <b>'+days+' يوم</b> من يوم الاستلام. الشرط إن المنتج يفضل بحالته اللي وصلك بيها، ومغلفاته تكون موجودة.</p>';
+  if(ret==='us') retHtml+='<p>ولو المشكلة من عندنا — منتج غلط، أو مكسور، أو مش زي الوصف — شحن الرجوع علينا، ومش هتدفع أي حاجة.</p>';
+  if(ret==='cust') retHtml+='<p>ولو الإرجاع بسبب تغيير رأي، شحن الرجوع على العميل، ومش هيزيد عن نفس سعر الشحن اللي دفعته في الأوردر.</p>';
+  if(ret==='case') retHtml+='<p>شحن الرجوع بيتحدد حسب سبب الإرجاع: لو المشكلة من عندنا يبقى علينا، ولو تغيير رأي يبقى على العميل.</p>';
+  if(ex==='yes') retHtml+='<p>الاستبدال في المقاس أو اللون متاح خلال نفس المدة ('+days+' يوم)، وبنبعت المقاس الجديد أول ما نستلم القديم.</p>';
   if(ex==='no') retHtml+='<p>الاستبدال في المقاس أو اللون مش متاح حاليًا، والبديل هو الاسترجاع خلال المدة المذكورة.</p>';
-  retHtml+='<p>الفلوس بترجع خلال 3 أيام عمل من استلام المرتجع، وبتبعتلك رسالة تأكيد أول ما تتم.</p>';
+  retHtml+='<p>الفلوس بترجع خلال 3 أيام عمل من استلام المرتجع، وبنبعتلك رسالة تأكيد أول ما التحويل يتم.</p>';
   document.getElementById('d-ret').innerHTML=retHtml;
 
-  document.getElementById('d-ship').innerHTML='<p>بنوصل لـ'+gov+'. مدة التوصيل عادة من '+ship+' من وقت تأكيد الأوردر، وبنبعتلك رقم الشحنة أول ما تطلع.</p>'+
-    '<p>لو الأوردر اتأخر عن المدة دي، كلمنا وبنرجعلك بميعاد محدد. ولو الميعاد مش مناسب، من حقك تلغي الأوردر قبل التسليم.</p>';
+  document.getElementById('d-ship').innerHTML='<p>التوصيل بيغطي: '+gov+'. مدة التوصيل عادة من '+ship+' من وقت تأكيد الأوردر، وبنبعتلك رقم الشحنة أول ما تطلع.</p>'+
+    '<p>ولو الأوردر اتأخر عن المدة دي، كلمنا وبنرد عليك بميعاد محدد. ولو الميعاد مش مناسب، من حقك تلغي الأوردر قبل التسليم.</p>';
 
-  document.getElementById('d-pay').innerHTML='<p>طرق الدفع المتاحة: '+pay+'.</p>'+
-    '<p>السعر اللي بتشوفه في صفحة المنتج هو سعر المنتج نفسه، ومصاريف الشحن بتتحدد على حسب المكان وبنقولك الرقم قبل ما تأكد الأوردر.</p>';
+  document.getElementById('d-pay').innerHTML='<p>طرق الدفع المتاحة عندنا: '+pay+'.</p>'+
+    '<p>السعر المكتوب في صفحة المنتج هو سعر المنتج نفسه. مصاريف الشحن بتتحدد على حسب المكان، وبنقولك الرقم قبل ما تأكد الأوردر.</p>';
 
-  document.getElementById('d-priv').innerHTML='<p>البيانات اللي بناخدها هي اللي محتاجينها عشان نوصل الأوردر: الاسم، التليفون، والعنوان. مش بناخد أي بيانات زيادة ومش بنستخدمها في أي حاجة تانية.</p>'+
-    '<ul><li>مش بنبعت بياناتك لأي حد بره فريق التوصيل.</li><li>مش بنبعتلك رسايل دعاية من غير ما تطلب.</li><li>تقدر تطلب مسح بياناتك في أي وقت وبنمسحها.</li></ul>';
+  document.getElementById('d-priv').innerHTML='<p>البيانات اللي بناخدها هي اللي محتاجينها عشان نوصل الأوردر: الاسم، والتليفون، والعنوان. مش بناخد أي بيانات زيادة، ومش بنستخدمها في أي حاجة تانية.</p>'+
+    '<ul><li>مش بنبعت بياناتك لأي حد بره فريق التوصيل.</li><li>مش بنبعتلك رسايل دعاية من غير ما تطلبها.</li><li>تقدر تطلب مسح بياناتك في أي وقت، وبنمسحها.</li></ul>';
 
   document.getElementById('d-contact').innerHTML='<p>أي سؤال أو مشكلة، كلمنا على واتساب'+(phone?' <b dir="ltr">'+phone+'</b>':'')+'. بنرد في مواعيد العمل، وأي شكوى بنتعامل معاها في نفس اليوم.</p>';
 
-  document.getElementById('d-foot').textContent=name+(phone?' · واتساب '+phone:'')+' · الصفحة دي بيتم تحديثها لو الشروط اتغيرت.';
+  document.getElementById('d-foot').textContent=name+(phone?' · واتساب '+phone:'')+' · الصفحة دي بنحدثها لو الشروط اتغيرت.';
 }
 ['s-name','s-phone','s-days','s-ship','s-pay','s-gov'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
 ['s-ret','s-ex'].forEach(function(id){document.getElementById(id).addEventListener('change',render);});
